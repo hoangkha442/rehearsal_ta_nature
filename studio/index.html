@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><title>Phòng chụp</title><style>body{margin:0;background:#faf7ef}</style><canvas id="c"></canvas>
+<script type="module">
+import { createScene } from '/src/scene/index.js'
+// Chỉ dùng khi phát triển: chụp ảnh tĩnh từ chính cảnh 3D.
+window.shoot = async ({ w, h, size, x = w / 2, y = h / 2, ratio = 1, layers = {}, at }) => {
+  const c = document.querySelector('#c').cloneNode()
+  document.querySelector('#c').replaceWith(c)
+  c.style.cssText = `display:block;width:${w}px;height:${h}px`
+  const s = createScene(c, { still: ratio })
+  s.place(w, h, { x, y, size })
+  await s.warm()
+  s.only(layers)
+  if (at) {
+    // Dựng đúng một thời điểm sau lần chạm thứ `at[0]`
+    const real = performance.now.bind(performance), t0 = real()
+    let t = t0
+    performance.now = () => t
+    for (let n = 1; n <= at[0]; n++) { s.beat(n); if (n < at[0]) for (let i = 0; i < 125; i++) { t += 16; s.draw() } }
+    for (let i = 0; i < Math.round(at[1] / 16); i++) { t += 16; s.draw() }
+    performance.now = real
+  } else s.draw()
+  window.png = c.toDataURL('image/png')
+  return true
+}
+window.ready = true
+</script>

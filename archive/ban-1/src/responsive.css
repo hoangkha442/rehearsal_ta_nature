@@ -1,0 +1,85 @@
+@media (max-width: 980px) {
+  .wrap { width: 91% }
+  .cards { gap: 20px }
+  .origin .wrap { gap: 5% }
+  .origin img { aspect-ratio: 1.05 }
+}
+@media (max-aspect-ratio: 1/1) {
+  .landscape {
+    bottom: 7%;
+    mask-image: linear-gradient(black 90%, transparent)
+  }
+  .intro-title { top: 15% }
+  .intro-title h1 { font-size: min(8vw, 6.4vh) }
+  .identity { margin-top: 1.6vh }
+  .stage, .spray { height: min(51%, 101vw) }
+  .prompt { top: 82% }
+  .opened { min-height: 670px }
+  .opened .stage { left: 50%; height: min(42%, 92vw); bottom: 41% }
+  .opened .landscape { transform: translateY(-21.5%) }
+  .opened::after { background: linear-gradient(transparent 57%, var(--cream) 69%) }
+  .message { top: 63%; transform: none; text-align: center }
+  .message .eyebrow { display: none }
+  .message h1 { font-size: min(10vw, 6.3vh); margin: 0 auto 3.6vh; line-height: 1.21 }
+  .message h1 br:last-child { display: none }
+  .message h1 em::after { content: ' ' }
+  .message .pill { height: 52px }
+  .opened::before { background: linear-gradient(#faf7eff5, transparent 20%) }
+}
+@media (max-width: 760px) {
+  .wrap { width: calc(100% - 40px) }
+  .logo { width: clamp(104px, 30vw, 136px) }
+  header { padding-top: 22px }
+  .skip { height: 40px; padding: 0 15px; gap: 8px; font-size: 13px }
+  nav { gap: 15px }
+  nav button { font-size: 13px }
+  .prompt .pill { min-width: 260px; height: 52px }
+  .milestone { width: 86px }
+  .dots { font-size: 12px }
+  .collection-guide { font-size: 14px }
+  .eyebrow { font-size: 11px }
+  .cards, .origin .wrap { grid-template-columns: auto; gap: 40px }
+  .cards { margin-top: 34px }
+  .photo { aspect-ratio: 1.17 }
+  .photo img { object-fit: contain; width: 100%; height: 100%; transform: scale(1.17) }
+  .sa-java .photo img { transform: scale(1.6) translateY(-13%) }
+  .card-heading { margin-top: 15px; margin-bottom: 4px; font-size: 30px }
+  .origin img { aspect-ratio: 1.45 }
+  footer .wrap { flex-direction: column; text-align: center; gap: 20px }
+  footer .logo { width: 138px }
+}
+@media (max-width: 540px) and (orientation:portrait) {
+  .intro-title h1 { font-size: 8.65vw }
+  .stage, .spray { height: min(50%, 102vw) }
+  .botanicals { width: 102%; left: -1%; height: 51% }
+}
+@media (max-height: 700px) {
+  .prompt { top: 81%; gap: 10px }
+  .prompt .pill { height: 44px }
+  .milestone { gap: 4px }
+}
+@media (max-height: 570px) and (orientation:landscape) {
+  header { padding-top: 10px }
+  .logo { width: 105px }
+  .intro-title { top: 7% }
+  .identity { margin-top: 1vh; font-size: 3vh; line-height: 1 }
+  .ornament { height: 4vh }
+  .stage, .spray { height: 56%; bottom: 22% }
+  .prompt { top: 80%; gap: 1.5vh }
+  .prompt .pill, .skip { height: 9.8vh; font-size: min(3.7vh, 15px); min-width: auto; padding-inline: 16px }
+  .prompt .pill { min-width: 58vh }
+  .prompt svg { width: 17px }
+  .dots i { width: 2.2vh; height: 2.2vh }
+  .milestone { display: flex; width: auto; gap: 6px }
+  .milestone + .milestone::before { display: none }
+  .dots { gap: 16px; font-size: 11px }
+  .loader { gap: 2px; line-height: 1.25; font-size: 11px }
+  .opened { min-height: 360px }
+  .message { top: 55% }
+  .message h1 { margin-block: 8px 16px }
+  .message .pill { height: 40px; font-size: 13px }
+}
+@media (prefers-reduced-motion:reduce) {
+  .hero:not(.beat-0) .lid { opacity: 0 }
+  *, *::before, *::after { animation: none !important; transition: none !important }
+}
